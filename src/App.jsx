@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AppLayout from './components/layout/AppLayout';
+import Landing from './pages/Landing';
 import Dashboard from './pages/Dashboard';
 import Saved from './pages/Saved';
 import Digest from './pages/Digest';
@@ -11,15 +12,15 @@ import './styles/tokens.css';
 import './styles/utilities.css';
 
 /**
- * Main App Component - Route Configuration
+ * Main App Component - Job Notification Tracker
  * 
  * Routes:
- * / → Dashboard
- * /dashboard → Dashboard (alias)
+ * / → Landing Page
+ * /dashboard → Dashboard
  * /saved → Saved Jobs
  * /digest → Digest
- * /settings → Settings
- * /proof → Proof
+ * /settings → Settings (with preference fields)
+ * /proof → Proof & Artifacts
  * * → 404 Not Found
  */
 function App() {
@@ -27,7 +28,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<AppLayout />}>
-          <Route index element={<Dashboard />} />
+          <Route index element={<Landing />} />
+          <Route path="dashboard" element={<Dashboard />} />
           <Route path="saved" element={<Saved />} />
           <Route path="digest" element={<Digest />} />
           <Route path="settings" element={<Settings />} />

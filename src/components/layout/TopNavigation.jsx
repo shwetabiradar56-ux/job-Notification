@@ -28,7 +28,7 @@ export default function TopNavigation() {
       <div className="nav-container">
         <div className="nav-brand">
           <NavLink to="/" className="nav-brand-link">
-            Job Notification App
+            Job Notification Tracker
           </NavLink>
         </div>
         
