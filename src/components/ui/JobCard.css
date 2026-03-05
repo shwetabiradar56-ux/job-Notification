@@ -1,0 +1,98 @@
+/* JOB CARD STYLES - Premium SaaS Design System */
+
+.job-card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  transition: all var(--transition-fast);
+}
+
+.job-card:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.job-card-header {
+  margin-bottom: var(--spacing-1);
+}
+
+.match-score-container {
+  margin-bottom: var(--spacing-2);
+}
+
+.job-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-heading);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-1);
+  line-height: var(--line-height-tight);
+}
+
+.job-company {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.job-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.job-detail-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  flex-wrap: wrap;
+}
+
+.detail-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+}
+
+.detail-value {
+  color: var(--color-text-primary);
+}
+
+.detail-value.salary {
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+}
+
+.detail-separator {
+  color: var(--color-border);
+  margin: 0 var(--spacing-1);
+}
+
+.job-card-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-1);
+  padding-top: var(--spacing-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.posted-time {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.job-card-actions {
+  display: flex;
+  gap: var(--spacing-1);
+  margin-top: var(--spacing-1);
+}
+
+.job-card-actions .btn {
+  flex: 1;
+}

@@ -1,20 +1,206 @@
-import './EmptyState.css';
+import { useState, useEffect } from 'react';
+import jobsData from '../data/jobsData';
+import Button from '../components/ui/Button';
+import Badge from '../components/ui/Badge';
+import Card from '../components/ui/Card';
+import {
+  generateDigestJobs,
+  saveDigest,
+  loadDigest,
+  hasExistingDigest,
+  getFormattedDate,
+  formatDigestAsText,
+  formatDigestForEmail
+} from '../utils/digestEngine';
+import './Digest.css';
 
 /**
  * Digest Page - Job Notification Tracker
  * 
- * Premium empty state.
- * Indicate future daily summary feature.
- * No logic yet.
+ * Features:
+ * - Daily 9AM digest generation (simulated)
+ * - Email-style layout
+ * - Top 10 jobs based on match score
+ * - Copy to clipboard
+ * - Email draft creation
+ * - Persists per day in localStorage
  */
 export default function Digest() {
+  const [digest, setDigest] = useState(null);
+  const [preferences, setPreferences] = useState(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [copySuccess, setCopySuccess] = useState(false);
+
+  // Load preferences and existing digest on mount
+  useEffect(() => {
+    const prefs = localStorage.getItem('jobTrackerPreferences');
+    if (prefs) {
+      setPreferences(JSON.parse(prefs));
+    }
+
+    // Check if digest already exists for today
+    const existingDigest = loadDigest();
+    if (existingDigest) {
+      setDigest(existingDigest);
+    }
+  }, []);
+
+  const handleGenerateDigest = () => {
+    if (!preferences) return;
+
+    setIsGenerating(true);
+    
+    // Simulate brief processing delay for better UX
+    setTimeout(() => {
+      const topJobs = generateDigestJobs(jobsData, preferences);
+      const savedDigest = saveDigest(topJobs);
+      setDigest(savedDigest);
+      setIsGenerating(false);
+    }, 800);
+  };
+
+  const handleCopyToClipboard = () => {
+    if (!digest || digest.jobs.length === 0) return;
+
+    const text = formatDigestAsText(digest.jobs, getFormattedDate(digest.date));
+    navigator.clipboard.writeText(text).then(() => {
+      setCopySuccess(true);
+      setTimeout(() => setCopySuccess(false), 2000);
+    });
+  };
+
+  const handleCreateEmailDraft = () => {
+    if (!digest || digest.jobs.length === 0) return;
+
+    const subject = 'My 9AM Job Digest';
+    const body = formatDigestForEmail(digest.jobs, getFormattedDate(digest.date));
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  };
+
+  const hasPreferences = preferences !== null;
+  const displayDate = digest ? getFormattedDate(digest.date) : getFormattedDate(new Date().toISOString());
+
   return (
-    <div className="empty-state-page">
-      <div className="empty-state-content">
-        <h1 className="empty-state-title">Daily Digest</h1>
-        <p className="empty-state-message">
-          Receive a curated summary of new job matches every morning at 9AM. Your personalized digest will arrive here once configured.
-        </p>
+    <div className="digest-page">
+      <div className="digest-container">
+        {!hasPreferences ? (
+          <div className="no-preferences-state">
+            <h1 className="digest-title">Daily Digest</h1>
+            <p className="digest-message">
+              Set preferences to generate a personalized digest.
+            </p>
+            <p className="digest-hint">
+              Visit Settings to configure your job preferences for intelligent matching.
+            </p>
+          </div>
+        ) : !digest ? (
+          <div className="generate-state">
+            <h1 className="digest-title">Daily Digest</h1>
+            <p className="digest-subtitle">
+              Your personalized job summary delivered daily at 9AM
+            </p>
+
+            <Card className="digest-card">
+              <Button
+                variant="primary"
+                size="base"
+                onClick={handleGenerateDigest}
+                disabled={isGenerating}
+              >
+                {isGenerating ? 'Generating...' : 'Generate Today\'s 9AM Digest (Simulated)'}
+              </Button>
+
+              <p className="simulation-note">
+                Demo Mode: Daily 9AM trigger simulated manually.
+              </p>
+            </Card>
+          </div>
+        ) : digest.jobs.length === 0 ? (
+          <div className="empty-digest-state">
+            <h1 className="digest-title">Daily Digest</h1>
+            <p className="digest-message">
+              No matching roles today. Check again tomorrow.
+            </p>
+            <p className="digest-hint">
+              Try adjusting your preferences to see more opportunities.
+            </p>
+          </div>
+        ) : (
+          <div className="digest-content">
+            <header className="digest-header">
+              <h1 className="digest-header-title">Top 10 Jobs For You — 9AM Digest</h1>
+              <p className="digest-header-date">{displayDate}</p>
+            </header>
+
+            <div className="digest-jobs-list">
+              {digest.jobs.map((job, index) => (
+                <div key={job.id} className="digest-job-item">
+                  <div className="digest-job-number">
+                    <Badge variant={job.matchScore >= 80 ? 'success' : job.matchScore >= 60 ? 'warning' : 'default'} size="base">
+                      #{index + 1}
+                    </Badge>
+                  </div>
+
+                  <div className="digest-job-details">
+                    <h3 className="digest-job-title">{job.title}</h3>
+                    <p className="digest-job-company">{job.company}</p>
+
+                    <div className="digest-job-meta">
+                      <span className="meta-item">
+                        📍 {job.location}
+                      </span>
+                      <span className="meta-separator">•</span>
+                      <span className="meta-item">
+                        💼 {job.experience}
+                      </span>
+                      <span className="meta-separator">•</span>
+                      <span className="meta-item match-score">
+                        ⭐ Match Score: {job.matchScore}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="digest-job-action">
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => window.open(job.applyUrl, '_blank')}
+                    >
+                      Apply
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <footer className="digest-footer">
+              <p className="footer-text">
+                This digest was generated based on your preferences.
+              </p>
+
+              <div className="digest-actions">
+                <Button
+                  variant="secondary"
+                  size="base"
+                  onClick={handleCopyToClipboard}
+                >
+                  {copySuccess ? '✓ Copied!' : 'Copy Digest to Clipboard'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="base"
+                  onClick={handleCreateEmailDraft}
+                >
+                  Create Email Draft
+                </Button>
+              </div>
+
+              <p className="simulation-note-footer">
+                Demo Mode: Daily 9AM trigger simulated manually.
+              </p>
+            </footer>
+          </div>
+        )}
       </div>
     </div>
   );

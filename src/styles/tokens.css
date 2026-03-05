@@ -25,6 +25,12 @@
   --color-warning: #B8860B;            /* Muted amber */
   --color-error: #8B0000;              /* Same as accent (deep red) */
   
+  /* Background Semantic */
+  --color-bg-warning: #FFF9E6;         /* Light yellow background for warnings */
+  
+  /* Border Semantic */
+  --color-border-warning: #F0E6CC;     /* Light yellow border for warnings */
+  
   /* Borders */
   --color-border: #D8D4CF;             /* Subtle borders */
   --color-border-focus: #111111;       /* Focus state */
@@ -81,6 +87,7 @@
   --border-radius-sm: 4px;
   --border-radius-base: 8px;
   --border-radius-lg: 12px;
+  --border-radius-full: 9999px;
   
   /* TRANSITIONS */
   /* 150–200ms ease-in-out, no bounce */
