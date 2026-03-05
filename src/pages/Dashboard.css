@@ -27,6 +27,42 @@
   margin-bottom: var(--spacing-4);
 }
 
+/* Jobs Count Display */
+.jobs-count-display {
+  background-color: var(--color-bg-success);
+  border: 1px solid var(--color-border-success);
+  border-radius: var(--border-radius-base);
+  padding: var(--spacing-2) var(--spacing-3);
+  margin-bottom: var(--spacing-3);
+  display: inline-block;
+  font-size: var(--font-size-base);
+  color: var(--color-text-success);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Emergency Reset Button */
+.emergency-reset-btn {
+  position: absolute;
+  top: var(--spacing-5);
+  right: var(--spacing-5);
+  padding: var(--spacing-2) var(--spacing-3);
+  background-color: #ff4444;
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-base);
+  cursor: pointer;
+  font-weight: var(--font-weight-bold);
+  z-index: 1000;
+  font-size: var(--font-size-base);
+  transition: all var(--transition-speed-fast) ease;
+}
+
+.emergency-reset-btn:hover {
+  background-color: #cc0000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 68, 68, 0.3);
+}
+
 .preferences-banner {
   background-color: var(--color-bg-warning);
   border: 1px solid var(--color-border-warning);
@@ -68,6 +104,43 @@
 }
 
 .toggle-text {
+  font-weight: var(--font-weight-medium);
+}
+
+.filter-bar-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+}
+
+.reset-filters-btn {
+  padding: var(--spacing-1) var(--spacing-2);
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-speed-fast);
+  white-space: nowrap;
+}
+
+.reset-filters-btn:hover {
+  background-color: #6d0000;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.jobs-count {
+  margin-bottom: var(--spacing-3);
+}
+
+.jobs-count-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
   font-weight: var(--font-weight-medium);
 }
 

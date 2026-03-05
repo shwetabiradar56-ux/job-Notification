@@ -16,6 +16,7 @@ export default function FilterBar({ filters, onFilterChange, hasMatchScore }) {
   const modes = ['All', 'Remote', 'Hybrid', 'Onsite'];
   const experiences = ['All', 'Fresher', '0-1', '1-3', '3-5'];
   const sources = ['All', 'LinkedIn', 'Naukri', 'Indeed'];
+  const statuses = ['All', 'Not Applied', 'Applied', 'Rejected', 'Selected'];
   const sorts = [
     { value: 'latest', label: 'Latest' },
     { value: 'salary-high', label: 'Salary: High to Low' },
@@ -89,6 +90,19 @@ export default function FilterBar({ filters, onFilterChange, hasMatchScore }) {
           >
             {sources.map((src) => (
               <option key={src} value={src}>{src}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="filter-group">
+          <label className="filter-label">Status</label>
+          <select
+            className="filter-select"
+            value={filters.status}
+            onChange={(e) => onFilterChange('status', e.target.value)}
+          >
+            {statuses.map((status) => (
+              <option key={status} value={status}>{status}</option>
             ))}
           </select>
         </div>

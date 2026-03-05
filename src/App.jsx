@@ -6,21 +6,24 @@ import Saved from './pages/Saved';
 import Digest from './pages/Digest';
 import Settings from './pages/Settings';
 import Proof from './pages/Proof';
+import TestChecklist from './pages/TestChecklist';
+import Ship from './pages/Ship';
 import NotFound from './pages/NotFound';
 import './styles/global.css';
 import './styles/tokens.css';
-import './styles/utilities.css';
 
 /**
  * Main App Component - Job Notification Tracker
  * 
- * Routes:
- * / → Landing Page
- * /dashboard → Dashboard
- * /saved → Saved Jobs
- * /digest → Digest
- * /settings → Settings (with preference fields)
+ * Complete Route Structure:
+ * / → Landing Page (premium hero section with CTA)
+ * /dashboard → Dashboard with 60 jobs, filters, match scoring
+ * /saved → Saved Jobs (localStorage persistence)
+ * /digest → Daily Digest (top 10 jobs by score)
+ * /settings → Preferences configuration
  * /proof → Proof & Artifacts
+ * /jt/07-test → Test Checklist System
+ * /jt/08-ship → Ship Lock (blocked until all tests pass)
  * * → 404 Not Found
  */
 function App() {
@@ -34,6 +37,8 @@ function App() {
           <Route path="digest" element={<Digest />} />
           <Route path="settings" element={<Settings />} />
           <Route path="proof" element={<Proof />} />
+          <Route path="jt/07-test" element={<TestChecklist />} />
+          <Route path="jt/08-ship" element={<Ship />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

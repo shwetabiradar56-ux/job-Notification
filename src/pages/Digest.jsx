@@ -12,6 +12,7 @@ import {
   formatDigestAsText,
   formatDigestForEmail
 } from '../utils/digestEngine';
+import { getRecentStatusUpdates } from '../utils/jobStatusTracker';
 import './Digest.css';
 
 /**
@@ -30,6 +31,7 @@ export default function Digest() {
   const [preferences, setPreferences] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [copySuccess, setCopySuccess] = useState(false);
+  const [recentUpdates, setRecentUpdates] = useState([]);
 
   // Load preferences and existing digest on mount
   useEffect(() => {
@@ -43,6 +45,10 @@ export default function Digest() {
     if (existingDigest) {
       setDigest(existingDigest);
     }
+    
+    // Load recent status updates
+    const updates = getRecentStatusUpdates(5);
+    setRecentUpdates(updates);
   }, []);
 
   const handleGenerateDigest = () => {
@@ -164,7 +170,13 @@ export default function Digest() {
                     <Button
                       variant="primary"
                       size="sm"
-                      onClick={() => window.open(job.applyUrl, '_blank')}
+                      onClick={() => {
+                        if (job.applyUrl && job.applyUrl.startsWith('http')) {
+                          window.open(job.applyUrl, '_blank');
+                        } else {
+                          alert('Application URL not available for this position');
+                        }
+                      }}
                     >
                       Apply
                     </Button>
@@ -199,6 +211,38 @@ export default function Digest() {
                 Demo Mode: Daily 9AM trigger simulated manually.
               </p>
             </footer>
+          </div>
+        )}
+
+        {/* Recent Status Updates Section */}
+        {recentUpdates.length > 0 && (
+          <div className="status-updates-section">
+            <h2 className="status-updates-title">Recent Status Updates</h2>
+            
+            <div className="status-updates-list">
+              {recentUpdates.map((update, index) => {
+                const job = jobsData.find(j => j.id === update.jobId);
+                if (!job) return null;
+                
+                return (
+                  <div key={index} className="status-update-item">
+                    <div className="status-update-content">
+                      <h3 className="status-update-job-title">{job.title}</h3>
+                      <p className="status-update-company">{job.company}</p>
+                    </div>
+                    <div className="status-update-meta">
+                      <Badge 
+                        variant={update.status === 'Applied' ? 'success' : update.status === 'Rejected' ? 'error' : 'success'} 
+                        size="sm"
+                      >
+                        {update.status}
+                      </Badge>
+                      <span className="status-update-date">{update.updatedAt}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

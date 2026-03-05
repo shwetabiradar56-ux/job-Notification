@@ -1,0 +1,92 @@
+/* SHIP PAGE - Premium SaaS Design System */
+
+.ship-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-5);
+  background-color: var(--color-bg-primary);
+  min-height: calc(100vh - 200px);
+}
+
+.ship-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* LOCKED STATE */
+.ship-locked-card {
+  text-align: center;
+  padding: var(--spacing-4);
+}
+
+.lock-icon,
+.unlock-icon {
+  font-size: 80px;
+  margin-bottom: var(--spacing-2);
+}
+
+.ship-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-heading);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+  line-height: var(--line-height-tight);
+}
+
+.ship-message {
+  font-size: var(--font-size-xl);
+  color: var(--color-warning);
+  margin-bottom: var(--spacing-1);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ship-submessage {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-3);
+  line-height: var(--line-height-relaxed);
+}
+
+/* UNLOCKED STATE */
+.ship-unlocked-card {
+  text-align: center;
+  padding: var(--spacing-4);
+}
+
+.ship-message-success {
+  font-size: var(--font-size-xl);
+  color: var(--color-success);
+  margin-bottom: var(--spacing-1);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ship-submessage-success {
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-3);
+  line-height: var(--line-height-relaxed);
+}
+
+.ship-actions {
+  display: flex;
+  gap: var(--spacing-2);
+  justify-content: center;
+  margin-top: var(--spacing-3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .ship-page {
+    padding: var(--spacing-3);
+  }
+
+  .ship-actions {
+    flex-direction: column;
+  }
+
+  .ship-actions .btn {
+    width: 100%;
+  }
+}

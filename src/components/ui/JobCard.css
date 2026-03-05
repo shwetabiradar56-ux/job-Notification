@@ -23,6 +23,46 @@
   margin-bottom: var(--spacing-2);
 }
 
+/* Status Button Group */
+.status-button-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-2);
+  padding: var(--spacing-1) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.status-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-medium);
+}
+
+.status-select {
+  flex: 1;
+  height: 36px;
+  padding: 0 var(--spacing-2);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.status-select:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
 .job-title {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);

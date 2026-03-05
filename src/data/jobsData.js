@@ -43,7 +43,7 @@ export const jobsData = [
     source: "LinkedIn",
     postedDaysAgo: 3,
     salaryRange: "8–12 LPA",
-    applyUrl: "https://razorpay.careers/junior-backend-dev",
+    applyUrl: "https://www.razorpay.com/careers/junior-backend-dev",
     description: "Join Razorpay's payments team to build scalable fintech solutions. Work with Node.js, handle high-volume transactions, and learn from experienced engineers. Great culture and learning environment."
   },
   {
@@ -85,7 +85,7 @@ export const jobsData = [
     source: "LinkedIn",
     postedDaysAgo: 4,
     salaryRange: "₹40k–₹55k/month Internship",
-    applyUrl: "https://phonepe.careers/data-analyst-intern",
+    applyUrl: "https://www.phonepe.com/careers/data-analyst-intern",
     description: "PhonePe is seeking Data Analyst Interns to work on payment analytics. Analyze user behavior, create dashboards, and derive insights. Strong SQL and Python skills required."
   },
   {
@@ -574,7 +574,7 @@ export const jobsData = [
     skills: ["Informatica", "SQL", "Data Warehousing", "ETL"],
     source: "Naukri",
     postedDaysAgo: 6,
-    supplyChain: "9–15 LPA",
+    salaryRange: "9–15 LPA",
     applyUrl: "https://target.com/careers/etl-developer-india",
     description: "Target's technology center is hiring ETL Developers. Build data pipelines, integrate data sources, and enable analytics. Work on retail-scale data systems."
   },
@@ -847,3 +847,4 @@ export const jobsData = [
 ];
 
 export default jobsData;
+

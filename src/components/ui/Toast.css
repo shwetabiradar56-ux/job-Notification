@@ -1,0 +1,76 @@
+/* TOAST NOTIFICATION - Premium SaaS Design System */
+
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: var(--spacing-3);
+  z-index: 9999;
+  animation: slideInRight 0.3s ease-out;
+}
+
+.toast-notification {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  padding: var(--spacing-2) var(--spacing-3);
+  box-shadow: var(--shadow-subtle);
+  min-width: 280px;
+  max-width: 400px;
+}
+
+.toast-message {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  font-size: var(--font-size-xl);
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  border-radius: var(--border-radius-sm);
+}
+
+.toast-close:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .toast-container {
+    top: auto;
+    bottom: var(--spacing-3);
+    right: var(--spacing-3);
+    left: var(--spacing-3);
+  }
+
+  .toast-notification {
+    width: 100%;
+    max-width: none;
+  }
+}

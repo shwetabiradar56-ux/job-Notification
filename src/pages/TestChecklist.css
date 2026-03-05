@@ -1,0 +1,268 @@
+/* TEST CHECKLIST PAGE - Premium SaaS Design System */
+
+.test-checklist-page {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-5);
+  background-color: var(--color-bg-primary);
+  min-height: calc(100vh - 200px);
+}
+
+.test-checklist-container {
+  width: 100%;
+  max-width: var(--max-width-content);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+/* TEST HEADER */
+.test-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2);
+}
+
+.test-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-heading);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-1);
+  line-height: var(--line-height-tight);
+}
+
+.test-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* TEST SUMMARY CARD */
+.test-summary-card {
+  padding: var(--spacing-3);
+}
+
+.test-summary-content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.test-score {
+  display: flex;
+  align-items: baseline;
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-heading);
+}
+
+.score-number.success {
+  color: var(--color-success);
+}
+
+.score-number.warning {
+  color: var(--color-warning);
+}
+
+.score-total {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-normal);
+  font-family: var(--font-family-body);
+}
+
+.test-status-text {
+  flex: 1;
+}
+
+.status-heading {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-heading);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-1);
+  line-height: var(--line-height-tight);
+}
+
+.status-warning {
+  font-size: var(--font-size-base);
+  color: var(--color-warning);
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.status-success {
+  font-size: var(--font-size-base);
+  color: var(--color-success);
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+/* CHECKLIST CARD */
+.checklist-card {
+  padding: 0;
+}
+
+.checklist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checklist-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-heading);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.checklist-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.tooltip-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tooltip-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* CHECKLIST ITEMS */
+.checklist-items {
+  padding: var(--spacing-3);
+}
+
+.checklist-item {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checklist-item:last-child {
+  border-bottom: none;
+}
+
+.checklist-item-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checklist-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+}
+
+.checklist-text {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+}
+
+.checklist-text.checked {
+  color: var(--color-text-tertiary);
+  text-decoration: line-through;
+}
+
+/* HOW TO TEST TOOLTIP */
+.how-to-test {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+  margin-top: var(--spacing-1);
+  margin-left: calc(20px + var(--spacing-2));
+  padding: var(--spacing-2);
+  background-color: var(--color-bg-primary);
+  border-radius: var(--border-radius-base);
+  border-left: 3px solid var(--color-accent);
+}
+
+.tooltip-icon {
+  font-size: var(--font-size-base);
+  flex-shrink: 0;
+}
+
+.tooltip-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  font-style: italic;
+}
+
+/* SHIP PREVIEW */
+.ship-preview {
+  text-align: center;
+  padding: var(--spacing-2);
+}
+
+.ship-preview-text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.ship-link-active,
+.ship-link-disabled {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.ship-link-active {
+  color: var(--color-success);
+}
+
+.ship-link-active:hover {
+  color: var(--color-accent);
+}
+
+.ship-link-disabled {
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .test-checklist-page {
+    padding: var(--spacing-3);
+  }
+
+  .test-summary-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .checklist-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+  }
+
+  .checklist-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

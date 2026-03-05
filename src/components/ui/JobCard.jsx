@@ -1,5 +1,6 @@
 import Badge from './Badge';
 import Button from './Button';
+import { JOB_STATUS, getStatusVariant } from '../../utils/jobStatusTracker';
 import './JobCard.css';
 
 /**
@@ -10,9 +11,10 @@ import './JobCard.css';
  * - Experience, Salary Range
  * - Source Badge, Posted Days Ago
  * - Match Score Badge (if provided)
+ * - Status button group
  * - View, Save, Apply buttons
  */
-export default function JobCard({ job, onView, onSave, onApply, matchScore }) {
+export default function JobCard({ job, onView, onSave, onApply, matchScore, currentStatus, onStatusChange, isSaved }) {
   const getPostedText = (days) => {
     if (days === 0) return 'Today';
     if (days === 1) return '1 day ago';
@@ -36,6 +38,12 @@ export default function JobCard({ job, onView, onSave, onApply, matchScore }) {
     return 'subtle';                              // Grey
   };
 
+  const handleStatusChange = (newStatus) => {
+    if (onStatusChange) {
+      onStatusChange(job.id, newStatus);
+    }
+  };
+
   return (
     <div className="job-card">
       <div className="job-card-header">
@@ -50,6 +58,26 @@ export default function JobCard({ job, onView, onSave, onApply, matchScore }) {
           </Badge>
         </div>
       )}
+
+      {/* Status Button Group */}
+      <div className="status-button-group">
+        <label className="status-label">Status:</label>
+        <select
+          className="status-select"
+          value={currentStatus || JOB_STATUS.NOT_APPLIED}
+          onChange={(e) => handleStatusChange(e.target.value)}
+        >
+          <option value={JOB_STATUS.NOT_APPLIED}>Not Applied</option>
+          <option value={JOB_STATUS.APPLIED}>Applied</option>
+          <option value={JOB_STATUS.REJECTED}>Rejected</option>
+          <option value={JOB_STATUS.SELECTED}>Selected</option>
+        </select>
+        {currentStatus && currentStatus !== JOB_STATUS.NOT_APPLIED && (
+          <Badge variant={getStatusVariant(currentStatus)} size="sm">
+            {currentStatus}
+          </Badge>
+        )}
+      </div>
 
       <div className="job-card-details">
         <div className="job-detail-row">
@@ -84,11 +112,14 @@ export default function JobCard({ job, onView, onSave, onApply, matchScore }) {
           View
         </Button>
         <Button 
-          variant="secondary" 
+          variant={isSaved ? "primary" : "secondary"} 
           size="sm"
           onClick={() => onSave(job)}
+          style={{
+            fontWeight: isSaved ? 'bold' : 'normal'
+          }}
         >
-          Save
+          {isSaved ? '✓ Saved' : 'Save'}
         </Button>
         <Button 
           variant="primary" 
