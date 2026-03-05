@@ -1,0 +1,15 @@
+/* WORKSPACE STYLES - Premium SaaS Design System */
+
+.workspace {
+  flex: 0 0 70%;
+  max-width: 70%;
+  padding: var(--spacing-3);
+  background-color: var(--color-bg-primary);
+}
+
+@media (max-width: 1024px) {
+  .workspace {
+    flex: 1;
+    max-width: 100%;
+  }
+}

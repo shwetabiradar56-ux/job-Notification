@@ -1,0 +1,38 @@
+/* CARD STYLES - Premium SaaS Design System */
+
+.card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: var(--spacing-3) var(--spacing-3) 0;
+  margin-bottom: var(--spacing-2);
+}
+
+.card-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--spacing-1);
+}
+
+.card-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+  max-width: var(--max-width-text);
+}
+
+.card-content {
+  padding: var(--spacing-3);
+}
+
+.card-footer {
+  padding: var(--spacing-3);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-primary);
+}

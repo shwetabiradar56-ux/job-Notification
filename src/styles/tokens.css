@@ -1,0 +1,107 @@
+/* ========================================
+   DESIGN TOKENS - Premium SaaS Design System
+   Job Notification App
+   ======================================== */
+
+:root {
+  /* COLOR SYSTEM */
+  /* Maximum 4 colors across entire UI */
+  
+  /* Background */
+  --color-bg-primary: #F7F6F3;        /* Off-white, not pure white */
+  --color-bg-secondary: #FFFFFF;       /* Pure white for cards/panels */
+  
+  /* Text */
+  --color-text-primary: #111111;       /* Primary text */
+  --color-text-secondary: #555555;     /* Secondary/subtext */
+  --color-text-tertiary: #888888;      /* Tertiary/disabled */
+  
+  /* Accent */
+  --color-accent: #8B0000;             /* Deep red - primary actions */
+  --color-accent-hover: #A00000;       /* Hover state */
+  
+  /* Semantic Colors (Muted) */
+  --color-success: #5B7C5E;            /* Muted green */
+  --color-warning: #B8860B;            /* Muted amber */
+  --color-error: #8B0000;              /* Same as accent (deep red) */
+  
+  /* Borders */
+  --color-border: #D8D4CF;             /* Subtle borders */
+  --color-border-focus: #111111;       /* Focus state */
+  
+  /* TYPOGRAPHY */
+  
+  /* Font Families */
+  --font-family-heading: 'Georgia', 'Times New Roman', serif;
+  --font-family-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  
+  /* Font Sizes */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 40px;
+  --font-size-4xl: 48px;
+  
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Line Heights */
+  --line-height-tight: 1.4;
+  --line-height-base: 1.6;
+  --line-height-relaxed: 1.8;
+  
+  /* Letter Spacing */
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-base: 0;
+  --letter-spacing-wide: 0.02em;
+  
+  /* SPACING SYSTEM */
+  /* Only use this scale: 8px, 16px, 24px, 40px, 64px */
+  
+  --spacing-0: 0px;
+  --spacing-1: 8px;
+  --spacing-2: 16px;
+  --spacing-3: 24px;
+  --spacing-4: 40px;
+  --spacing-5: 64px;
+  
+  /* LAYOUT */
+  
+  /* Max Widths */
+  --max-width-text: 720px;           /* For text blocks */
+  --max-width-content: 1200px;       /* For page content */
+  
+  /* Border Radius (consistent everywhere) */
+  --border-radius-sm: 4px;
+  --border-radius-base: 8px;
+  --border-radius-lg: 12px;
+  
+  /* TRANSITIONS */
+  /* 150–200ms ease-in-out, no bounce */
+  
+  --transition-duration: 200ms;
+  --transition-timing: ease-in-out;
+  --transition-fast: 150ms ease-in-out;
+  
+  /* SHADOWS */
+  /* No heavy shadows - keep it minimal */
+  
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+  
+  /* Z-INDEX SCALE */
+  
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+}

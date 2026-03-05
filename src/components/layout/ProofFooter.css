@@ -1,0 +1,23 @@
+/* PROOF FOOTER STYLES - Premium SaaS Design System */
+
+.proof-footer {
+  padding: var(--spacing-3);
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+}
+
+.proof-footer-content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+}
+
+.proof-footer-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}

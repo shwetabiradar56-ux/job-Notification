@@ -1,0 +1,24 @@
+/* CONTEXT HEADER STYLES - Premium SaaS Design System */
+
+.context-header {
+  padding: var(--spacing-4) var(--spacing-3);
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+}
+
+.context-header-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.context-header-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  max-width: var(--max-width-text);
+  margin: 0;
+}

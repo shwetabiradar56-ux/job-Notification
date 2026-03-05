@@ -1,0 +1,37 @@
+/* TOP BAR STYLES - Premium SaaS Design System */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-2) var(--spacing-3);
+  background-color: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+}
+
+.top-bar-left,
+.top-bar-center,
+.top-bar-right {
+  flex: 1;
+}
+
+.top-bar-center {
+  display: flex;
+  justify-content: center;
+}
+
+.top-bar-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.top-bar-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+  letter-spacing: var(--letter-spacing-tight);
+}

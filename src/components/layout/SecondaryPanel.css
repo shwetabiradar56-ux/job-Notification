@@ -1,0 +1,18 @@
+/* SECONDARY PANEL STYLES - Premium SaaS Design System */
+
+.secondary-panel {
+  flex: 0 0 30%;
+  max-width: 30%;
+  padding: var(--spacing-3);
+  background-color: var(--color-bg-secondary);
+  border-left: 1px solid var(--color-border);
+}
+
+@media (max-width: 1024px) {
+  .secondary-panel {
+    flex: 1;
+    max-width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+}

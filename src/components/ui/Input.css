@@ -1,0 +1,78 @@
+/* INPUT STYLES - Premium SaaS Design System */
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  width: 100%;
+}
+
+.input-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.input-required {
+  color: var(--color-error);
+  margin-left: 4px;
+}
+
+.input-field {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--spacing-2);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  transition: all var(--transition-fast);
+}
+
+.input-field::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.input-field:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-text-secondary);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
+.input-field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-bg-primary);
+}
+
+.input-field.input-error {
+  border-color: var(--color-error);
+}
+
+.input-field.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.15);
+}
+
+.input-helper {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.input-helper-error {
+  color: var(--color-error);
+}
+
+/* TEXTAREA */
+textarea.input-field {
+  min-height: 120px;
+  resize: vertical;
+  padding-top: var(--spacing-2);
+  padding-bottom: var(--spacing-2);
+}

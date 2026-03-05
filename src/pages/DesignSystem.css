@@ -1,0 +1,106 @@
+/* DESIGN SYSTEM SHOWCASE STYLES */
+
+.design-system-showcase {
+  padding: var(--spacing-5);
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+}
+
+.showcase-section {
+  margin-bottom: var(--spacing-5);
+  padding-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.showcase-section:last-child {
+  border-bottom: none;
+}
+
+.showcase-section h3 {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--spacing-3);
+  color: var(--color-text-primary);
+}
+
+/* Color Grid */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--spacing-2);
+}
+
+.color-swatch {
+  height: 100px;
+  border-radius: var(--border-radius-base);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+  font-size: var(--font-size-sm);
+}
+
+.color-swatch code {
+  font-size: var(--font-size-xs);
+  opacity: 0.8;
+}
+
+/* Typography Demo */
+.typography-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+/* Button Grid */
+.button-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+/* Input Demo */
+.input-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  max-width: 600px;
+}
+
+/* Card Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-3);
+}
+
+/* Badge Grid */
+.badge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+/* Checklist Demo */
+.checklist-demo {
+  max-width: 400px;
+}
+
+/* Spacing Demo */
+.spacing-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  max-width: 400px;
+}
+
+.spacing-box {
+  background-color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  padding-left: var(--spacing-2);
+  color: #FFFFFF;
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+}

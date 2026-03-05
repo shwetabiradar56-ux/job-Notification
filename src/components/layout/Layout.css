@@ -1,0 +1,12 @@
+/* LAYOUT STYLES - Premium SaaS Design System */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout-content {
+  display: flex;
+  flex: 1;
+}

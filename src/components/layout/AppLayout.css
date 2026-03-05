@@ -1,0 +1,13 @@
+/* APP LAYOUT STYLES - Premium SaaS Design System */
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+}
+
+.app-main {
+  flex: 1;
+  background-color: var(--color-bg-primary);
+}
